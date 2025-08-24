@@ -1,29 +1,35 @@
-import { View, Text, TouchableOpacity, StyleSheet } from "react-native";
-import hookRPS from "../hooks/hookRPS";
+import { View, Text, TouchableOpacity, StyleSheet, Image } from "react-native";
+import useGame from "../hooks/useGame";
 import { choices } from "../scripts/constants";
 
 export default function App() {
-  const { playerChoice, computerChoice, result, play } = hookRPS();
+  const { playerChoice, computerChoice, result, play, playerScore, computerScore } = useGame();
+
+  const playerObj = choices.find(c => c.name === playerChoice);
+  const computerObj = choices.find(c => c.name === computerChoice);
 
   return (
     <View style={styles.container}>
-      <Text style={styles.title}>✊🤚✌️ Piedra, Papel o Tijeras</Text>
+      <Text style={styles.title}>Piedra, Papel o Tijeras</Text>
 
       <View style={styles.choices}>
         {choices.map((c) => (
-          <TouchableOpacity
-            key={c.name}
-            style={styles.button}
-            onPress={() => play(c.name)}
-          >
-            <Text style={styles.choice}>{c.emoji}</Text>
+          <TouchableOpacity key={c.name} style={styles.button} onPress={() => play(c.name)}>
+            <Image source={c.image} style={styles.choiceImage} />
           </TouchableOpacity>
         ))}
       </View>
 
-      <Text style={styles.text}>Jugador: {playerChoice || "❓"}</Text>
-      <Text style={styles.text}>Computadora: {computerChoice || "❓"}</Text>
+      <View style={styles.resultContainer}>
+        <Text style={styles.text}>Jugador:</Text>
+        {playerObj ? <Image source={playerObj.image} style={styles.choiceImage} /> : <Text></Text>}
+        <Text style={styles.text}>Computadora:</Text>
+        {computerObj ? <Image source={computerObj.image} style={styles.choiceImage} /> : <Text></Text>}
+      </View>
+
       <Text style={styles.result}>{result}</Text>
+      <Text style={styles.text}>Puntuación Jugador: {playerScore}</Text>
+      <Text style={styles.text}>Puntuación Computadora: {computerScore}</Text>
     </View>
   );
 }
@@ -32,8 +38,9 @@ const styles = StyleSheet.create({
   container: { flex: 1, justifyContent: "center", alignItems: "center" },
   title: { fontSize: 22, fontWeight: "bold", marginBottom: 20 },
   choices: { flexDirection: "row", marginBottom: 20 },
-  button: { margin: 10, padding: 20, backgroundColor: "#eee", borderRadius: 10 },
-  choice: { fontSize: 30 },
+  button: { margin: 10, padding: 10, backgroundColor: "#eee", borderRadius: 10 },
+  choiceImage: { width: 60, height: 60 },
   text: { fontSize: 18, marginVertical: 5 },
   result: { fontSize: 22, fontWeight: "bold", marginTop: 20 },
+  resultContainer: { flexDirection: "row", alignItems: "center", marginBottom: 20 },
 });
