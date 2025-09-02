@@ -1,4 +1,4 @@
-export const rpsGame = (player) => {
+const rpsGame = (player) => {
   const choices = ["rock", "paper", "scissors"];
   const master = choices[Math.floor(Math.random() * choices.length)];
 
@@ -17,3 +17,5 @@ export const rpsGame = (player) => {
 
   return { player, master, result };
 };
+
+module.exports = { rpsGame };
